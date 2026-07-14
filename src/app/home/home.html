@@ -1,0 +1,33 @@
+<div style="padding: 20px; font-family: sans-serif;">
+  <div style="margin-bottom: 30px; background: #f9f9f9; padding: 15px; border-radius: 8px;">
+    <h3>მოძებნე კატეგორია</h3>
+    <input [(ngModel)]="searchCategory" placeholder="ჩაწერეთ კატეგორია..." style="padding: 8px; font-size: 16px; margin-right: 10px;">
+    <button (click)="checkCategory()" style="padding: 8px 15px; font-size: 16px; cursor: pointer;">შემოწმება</button>
+
+    @if (isSubmitted) {
+      <div style="margin-top: 10px; font-weight: bold;">
+        @if (searchCategory.trim() !== '') {
+          <p style="color: green;">კატეგორია შეყვანილია: {{ searchCategory }}</p>
+        } @else {
+          <p style="color: red;">შეიყვანეთ კატეგორია!</p>
+        }
+      </div>
+    }
+  </div>
+
+  <hr>
+
+  <h2>რეცეპტები</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+    @for (recipe of recipes; track recipe.title) {
+      <div style="border: 1px solid #ccc; border-radius: 8px; width: 200px; overflow: hidden; box-shadow: 2px 2px 5px rgba(0,0,0,0.1);">
+        <img [src]="recipe.image" alt="Recipe Image" style="width: 100%; height: 150px; object-fit: cover;">
+        <div style="padding: 10px;">
+          <h4 style="margin: 0 0 5px 0;">{{ recipe.title }}</h4>
+          <p style="margin: 0 0 5px 0; color: gray; font-size: 14px;">კატეგორია: {{ recipe.category }}</p>
+          <p style="margin: 0; font-size: 13px; font-weight: bold; color: #555;">⏱ {{ recipe.time }}</p>
+        </div>
+      </div>
+    }
+  </div>
+</div>
